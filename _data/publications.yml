@@ -36,7 +36,7 @@
   venue: AAAI 2027
   note: Poster
   year: 2027
-  authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Wei Wang, Shunye Tang, Haining Zhang]
+  authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Shunye Tang, Wei Wang, Haining Zhang]
   image: /assets/papers/auditing-self-preference.webp
   image_alt: "Figure 1: a self-preference optimization loop, its independent audit, and an agreement-based acceptance rule"
 
