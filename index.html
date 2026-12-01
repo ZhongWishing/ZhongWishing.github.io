@@ -57,39 +57,84 @@ layout: default
 <section id="publications" class="resume-section" aria-labelledby="publications-title">
   <h2 id="publications-title" class="section-title">Publications</h2>
   <ol class="timeline timeline--papers">
-    {% assign paper_years = site.data.publications | group_by: "year" %}
-    {% for group in paper_years %}
-      <li class="timeline-year">{{ group.name }}</li>
-      {% for paper in group.items %}
-        <li class="timeline-entry">
-          <div class="paper-card">
-            {% if paper.image %}
-              {% if paper.url %}<a class="paper-card__thumb" href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{% else %}<div class="paper-card__thumb">{% endif %}
-                <img src="{{ paper.image | prepend: site.baseurl }}" alt="{{ paper.image_alt }}" loading="lazy" decoding="async">
-              {% if paper.url %}</a>{% else %}</div>{% endif %}
-            {% endif %}
-            <div class="paper-card__body">
-              <p class="paper-card__venue"><span>{{ paper.venue }}{% if paper.note %} · {{ paper.note }}{% endif %}</span></p>
-              <h3 class="paper-card__title">{% if paper.url %}<a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
-              {% if paper.authors %}
-                <p class="paper-card__authors">
-                  {%- for name in paper.authors -%}
-                    {%- if name == site.author -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
-                    {%- if paper.equal_contribution contains name -%}<sup>*</sup>{%- endif -%}
-                    {%- unless forloop.last -%}, {% endunless -%}
-                  {%- endfor -%}
-                </p>
-                {% if paper.equal_contribution %}<p class="paper-card__note"><sup>*</sup>Equal contribution</p>{% endif %}
-              {% endif %}
-              {% if paper.links %}
-                <div class="paper-card__links">
-                  {% for link in paper.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        </li>
+    {% assign publication_venues = site.data.publication_venues %}
+    {% assign publication_keys = "" | split: "," %}
+    {% for paper in site.data.publications %}
+      {% assign venue = paper.venue %}
+      {% if paper.year %}
+        {% assign year_suffix = " " | append: paper.year %}
+        {% assign venue = venue | remove: year_suffix %}
+      {% endif %}
+      {% assign venue = venue | slugify %}
+      {% assign track = paper.note | downcase %}
+      {% assign venue_tier = 3 %}
+      {% if publication_venues.top contains venue %}
+        {% assign venue_tier = 1 %}
+      {% elsif publication_venues.ccf_a contains venue %}
+        {% assign venue_tier = 2 %}
+      {% endif %}
+      {% for other_track in publication_venues.other_tracks %}
+        {% if track contains other_track %}
+          {% assign venue_tier = 3 %}
+          {% break %}
+        {% endif %}
       {% endfor %}
+      {% assign venue_tier = paper.venue_tier | default: venue_tier %}
+
+      {% assign author_rank = 99999 %}
+      {% assign first_author = paper.authors | first %}
+      {% if paper.equal_contribution contains site.author and paper.equal_contribution contains first_author %}
+        {% assign author_rank = 1 %}
+      {% else %}
+        {% for name in paper.authors %}
+          {% if name == site.author %}
+            {% assign author_rank = forloop.index %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+
+      {% comment %}Fixed-width keys sort by venue tier, author rank, newest year, then source order.{% endcomment %}
+      {% assign author_key = author_rank | prepend: "00000" | slice: -5, 5 %}
+      {% assign year_key = 9999 | minus: paper.year | prepend: "0000" | slice: -4, 4 %}
+      {% assign index_key = forloop.index0 | prepend: "00000" | slice: -5, 5 %}
+      {% assign key = venue_tier | append: author_key | append: year_key | append: index_key %}
+      {% assign publication_keys = publication_keys | push: key %}
+    {% endfor %}
+
+    {% assign publication_keys = publication_keys | sort %}
+    {% for key in publication_keys %}
+      {% assign paper_index = key | slice: -5, 5 | plus: 0 %}
+      {% assign paper = site.data.publications[paper_index] %}
+      {% assign paper_year = paper.year | append: "" %}
+      <li class="timeline-entry">
+        <div class="paper-card">
+          {% if paper.image %}
+            {% if paper.url %}<a class="paper-card__thumb" href="{{ paper.url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">{% else %}<div class="paper-card__thumb">{% endif %}
+              <img src="{{ paper.image | prepend: site.baseurl }}" alt="{{ paper.image_alt }}" loading="lazy" decoding="async">
+            {% if paper.url %}</a>{% else %}</div>{% endif %}
+          {% endif %}
+          <div class="paper-card__body">
+            <p class="paper-card__venue"><span>{{ paper.venue }}{% if paper.year %}{% unless paper.venue contains paper_year %} {{ paper.year }}{% endunless %}{% endif %}{% if paper.note %} · {{ paper.note }}{% endif %}</span></p>
+            <h3 class="paper-card__title">{% if paper.url %}<a href="{{ paper.url }}" target="_blank" rel="noopener noreferrer">{{ paper.title }}</a>{% else %}{{ paper.title }}{% endif %}</h3>
+            {% if paper.authors %}
+              <p class="paper-card__authors">
+                {%- for name in paper.authors -%}
+                  {%- if name == site.author -%}<strong>{{ name }}</strong>{%- else -%}{{ name }}{%- endif -%}
+                  {%- if paper.equal_contribution contains name -%}<sup>*</sup>{%- endif -%}
+                  {%- unless forloop.last -%}, {% endunless -%}
+                {%- endfor -%}
+              </p>
+              {% if paper.equal_contribution %}<p class="paper-card__note"><sup>*</sup>Equal contribution</p>{% endif %}
+            {% endif %}
+            {% if paper.links %}
+              <div class="paper-card__links">
+                {% for link in paper.links %}<a href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.name }}</a>{% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </li>
     {% endfor %}
   </ol>
 </section>

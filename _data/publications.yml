@@ -1,4 +1,5 @@
-# Publications, newest first; the timeline groups them by year.
+# Publications display by venue tier, author position, then newest year.
+# The venue acronym is matched in publication_venues.yml. Set venue_tier to 1, 2, or 3 to override it.
 # venue + note form the card label (e.g. "NeurIPS 2026 · Poster").
 # authors is the author order; the name matching site.author is set in bold.
 # equal_contribution lists the authors that get a superscript * and an "Equal contribution" note.
@@ -15,6 +16,30 @@
     - name: arXiv
       url: https://arxiv.org/abs/2610.29467
 
+- title: "TutorForge: Learning to Assist, Not to Tell—A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma"
+  venue: AAAI 2027
+  note: Poster
+  year: 2027
+  authors: [Jian Zhong, Meiping Wang, Zeyu Liu, Rongduo Han, Shunye Tang, Pingchuan Cao, Guohuan Xie, Houlin Wei, Ziyang Wu, Tianyu Lin, Xudong Li, Huihui Yuan, lvjianhong, Wei Wang, Haining Zhang]
+  image: /assets/papers/tutorforge.webp
+  image_alt: "TutorForge Figure 1: tutor-supplied reasoning versus learner-produced reasoning for mastery credit"
+
+- title: "MESA: Verification-First Evidence Seeking for Personalized Memory Retrieval in LLM-Based Information Access"
+  venue: AAAI 2027
+  note: Poster
+  year: 2027
+  authors: [Rongduo Han, Zeyu Liu, Jian Zhong, Shunye Tang, Ziyang Wu, Chenghao He, Wei Wang, Haining Zhang]
+  image: /assets/papers/mesa.webp
+  image_alt: "MESA Figure 1: personalized memory retrieval failures, evidence verification, and ablation results"
+
+- title: "Auditing Label-Free Self-Preference Optimization: How Acceptance Loops Select Proxy-Favored, True-Degrading Edits"
+  venue: AAAI 2027
+  note: Poster
+  year: 2027
+  authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Wei Wang, Shunye Tang, Haining Zhang]
+  image: /assets/papers/auditing-self-preference.webp
+  image_alt: "Figure 1: a self-preference optimization loop, its independent audit, and an agreement-based acceptance rule"
+
 - title: "EvalMem: An Operation-Level Diagnostic Framework for Long-Term Memory Systems"
   venue: EMNLP 2026
   note: Findings
@@ -29,7 +54,7 @@
       url: https://arxiv.org/abs/2609.22231
 
 - title: "An Automated Multi-modal Evaluation Framework for Mobile Intelligent Assistants Based on Large Language Models and Multi-Agent Collaboration"
-  venue: UbiComp
+  venue: Ubicomp 2025
   note: Workshop
   year: 2025
   authors: [Meiping Wang, Jian Zhong, Rongduo Han, Liming Kang, Zhengkun Shi, Xiao Liang, Xing Lin, Nan Gao, Haining Zhang]

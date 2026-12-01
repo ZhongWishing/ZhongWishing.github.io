@@ -337,32 +337,6 @@ p.experience-detail {
   max-height: 100%;
 }
 
-ol.timeline > li.timeline-year {
-  font-family: "et-book-roman-old-style", $body-font;
-  font-size: 1.7rem;
-  line-height: 2rem;
-  letter-spacing: 0.04em;
-  color: $muted-color;
-}
-
-ol.timeline > li.timeline-year:before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 0.45rem;
-  left: calc(var(--tl-x) - var(--tl-gap) - 0.55rem + 0.5px);
-  box-sizing: border-box;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 1px solid $border-color;
-  border-radius: 50%;
-  background: radial-gradient(circle, $border-color 0, $border-color 0.17rem, $paper-color 0.2rem);
-  box-shadow: 0 0 0 0.3rem $paper-color;
-}
-
-ol.timeline > li.timeline-year + li { margin-top: 1.2rem; }
-ol.timeline > li + li.timeline-year { margin-top: 3rem; }
-
 // --------- Publication cards ---------
 
 ol.timeline--papers {
@@ -482,6 +456,7 @@ p.paper-card__authors {
 p.paper-card__authors strong {
   font-weight: 700;
   color: $text-color;
+  white-space: nowrap;
   text-decoration: underline solid #000;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;

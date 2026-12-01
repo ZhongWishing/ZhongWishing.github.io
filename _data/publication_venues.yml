@@ -1,0 +1,16 @@
+# Site display priority and CCF 2026 recommendations for regular conference papers.
+# https://www.ccf.org.cn/Academic_Evaluation/By_category/
+top: [neurips, nips, icml, iclr]
+ccf_a: [
+  aaai, acl, cvpr, iccv,
+  ppopp, fast, dac, hpca, micro, sc, asplos, isca, acm-sigops-atc, usenix-atc, eurosys, hpdc,
+  sigcomm, mobicom, infocom, nsdi,
+  ccs, eurocrypt, s-p, crypto, usenix-security, ndss,
+  pldi, popl, fse, sosp, oopsla, ase, icse, issta, osdi, fm,
+  sigmod, sigkdd, kdd, icde, sigir, vldb,
+  stoc, soda, cav, focs, lics,
+  acm-mm, siggraph, vr, ieee-vr, ieee-vis,
+  cscw, chi, ubicomp, uist,
+  www, the-web-conference, rtss
+]
+other_tracks: [findings, workshop, short paper, demo, technical brief, summary]
