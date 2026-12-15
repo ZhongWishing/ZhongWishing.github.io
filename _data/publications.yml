@@ -29,16 +29,18 @@
   note: Poster
   year: 2027
   authors: [Rongduo Han, Zeyu Liu, Jian Zhong, Shunye Tang, Ziyang Wu, Chenghao He, Wei Wang, Haining Zhang]
+  equal_contribution: [Rongduo Han, Zeyu Liu, Jian Zhong]
   image: /assets/papers/mesa.webp
-  image_alt: "MESA Figure 1: personalized memory retrieval failures, evidence verification, and ablation results"
+  image_alt: "MESA Figure 1: verification and evidence selection for a laptop recommendation"
 
 - title: "Auditing Label-Free Self-Preference Optimization: How Acceptance Loops Select Proxy-Favored, True-Degrading Edits"
   venue: AAAI 2027
   note: Poster
   year: 2027
-  authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Shunye Tang, Wei Wang, Haining Zhang]
+  authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Shunye Tang, Haining Zhang, Wei Wang]
+  equal_contribution: [Rongduo Han, Chenghao He]
   image: /assets/papers/auditing-self-preference.webp
-  image_alt: "Figure 1: a self-preference optimization loop, its independent audit, and an agreement-based acceptance rule"
+  image_alt: "Figure 1: label-free prompt selection followed by an offline audit"
 
 - title: "EvalMem: An Operation-Level Diagnostic Framework for Long-Term Memory Systems"
   venue: EMNLP 2026
