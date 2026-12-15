@@ -91,6 +91,7 @@
           <div class="paper-card__meta">
             <p class="paper-card__venue">
               <strong>{{ paper.venue | escape }}{% if paper.year %}{% unless paper.venue contains paper_year %} {{ paper.year }}{% endunless %}{% endif %}</strong>{% if paper.note %} · {{ paper.note | escape }}{% endif %}
+              {% if paper.ccf_grade %}<span class="paper-card__grade">CCF {{ paper.ccf_grade | escape }}</span>{% endif %}
             </p>
             {% for link in paper.links %}
               <a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.name | escape }} <span aria-hidden="true">↗</span></a>

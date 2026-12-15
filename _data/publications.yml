@@ -1,12 +1,15 @@
 # Publications display by venue tier, author position, then newest year.
 # The venue acronym is matched in publication_venues.yml. Set venue_tier to 1, 2, or 3 to override it.
 # venue + note form the card label (e.g. "NeurIPS 2026 · Poster").
+# Set ccf_grade to A, B, or C for entries covered by the CCF directory.
+# https://www.ccf.org.cn/Academic_Evaluation/By_category/
 # authors is the author order; the name matching site.author is set in bold.
 # equal_contribution lists the authors that get a superscript * and an "Equal contribution" note.
 # url links the title and figure; links are the small links under the title; images live in assets/papers/.
 - title: "PreCoMem: Predictive Cognitive Memory for Self-Evolving Long-Term Dialogue Agents"
   venue: NeurIPS 2026
   note: Poster
+  ccf_grade: A
   year: 2026
   authors: [Jian Zhong, Zeyu Liu, Pingchuan Cao, Rongduo Han, Shunye Tang, Guohuan Xie, Mingyuan Qin, Ran Ji, Xiao Liang, Wei Wang, Haining Zhang]
   url: https://arxiv.org/abs/2610.29467
@@ -19,6 +22,7 @@
 - title: "TutorForge: Learning to Assist, Not to Tell—A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma"
   venue: AAAI 2027
   note: Poster
+  ccf_grade: A
   year: 2027
   authors: [Jian Zhong, Meiping Wang, Zeyu Liu, Rongduo Han, Shunye Tang, Pingchuan Cao, Guohuan Xie, Houlin Wei, Ziyang Wu, Tianyu Lin, Xudong Li, Huihui Yuan, lvjianhong, Wei Wang, Haining Zhang]
   image: /assets/papers/tutorforge.webp
@@ -27,6 +31,7 @@
 - title: "MESA: Verification-First Evidence Seeking for Personalized Memory Retrieval in LLM-Based Information Access"
   venue: AAAI 2027
   note: Poster
+  ccf_grade: A
   year: 2027
   authors: [Rongduo Han, Zeyu Liu, Jian Zhong, Shunye Tang, Ziyang Wu, Chenghao He, Wei Wang, Haining Zhang]
   equal_contribution: [Rongduo Han, Zeyu Liu, Jian Zhong]
@@ -36,6 +41,7 @@
 - title: "Auditing Label-Free Self-Preference Optimization: How Acceptance Loops Select Proxy-Favored, True-Degrading Edits"
   venue: AAAI 2027
   note: Poster
+  ccf_grade: A
   year: 2027
   authors: [Rongduo Han, Chenghao He, Zhengkun Shi, Jian Zhong, Meiping Wang, Shunye Tang, Haining Zhang, Wei Wang]
   equal_contribution: [Rongduo Han, Chenghao He]
