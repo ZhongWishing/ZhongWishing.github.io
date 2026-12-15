@@ -1,11 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
   {% include head.html %}
-  <body>
+  <body{% if page.url == '/publications/' %} class="library-page"{% endif %}>
+    <a class="skip-link" href="#content">Skip to content</a>
     {% include header.html %}
-    <article class="group">
-      {{ content }}
-    </article>
+    <div class="page-width page-layout"{% if page.url == '/' %} id="about"{% endif %}>
+      {% include profile.html %}
+      <main id="content">
+        <h1 class="visually-hidden">{{ page.title | default: site.author | escape }}</h1>
+        {{ content }}
+      </main>
+    </div>
     {% include print-footer.html %}
     {% include footer.html %}
   </body>

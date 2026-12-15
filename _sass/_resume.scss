@@ -1,587 +1,445 @@
-// Single-page resume: sticky anchor nav, timelines and letter-paper publication cards.
-// Every piece of text uses the ET Book stack ($body-font); hierarchy comes from caps, italics and old-style figures.
-
-$card-color: #fcf9f3;
-$mat-color: #fffdf9;
-$card-rule: 2.1rem;
-$nav-height: 4rem;
+*, *::before, *::after { box-sizing: border-box; }
+[hidden], .print-footer { display: none !important; }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: $nav-height + 1.5rem;
+  scroll-padding-top: 6.75rem;
+  background: $paper;
+  color: $ink;
+  -webkit-text-size-adjust: 100%;
 }
-
-// Keep the phone scale and cap desktop sizing at 14px (with the default 16px browser font).
-// The rem-based type, logos, card widths and spacing scale together.
-@media screen {
-  html { font-size: clamp(68.75%, calc(31.25% + 0.7vw), 87.5%); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-
-// Upstream gives body a fixed 100% height, which would release the sticky header after one screen.
 body {
-  height: auto;
-  min-height: 100%;
+  margin: 0;
+  font: 1.125rem/1.5 $body-font;
+  -webkit-font-smoothing: antialiased;
 }
-
-// --------- Sticky anchor nav ---------
-
-body > header {
-  position: -webkit-sticky;
+p, h1, h2, h3, ol, ul, figure { margin: 0; }
+ol, ul { list-style: none; padding: 0; }
+a { color: $accent; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+}
+::selection { background-color: #d9e9f1; color: $ink; }
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: fixed;
+  z-index: 10;
+  top: .5rem;
+  left: .5rem;
+  padding: .5rem;
+  background: $paper;
+}
+.page-width {
+  width: 90%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+.masthead {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background-color: rgba($paper-color, 0.96);
-  border-bottom: 1px solid rgba($border-color, 0.45);
+  z-index: 2;
+  background: $paper;
+  border-bottom: 1px solid $line;
 }
-
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  body > header {
-    background-color: rgba($paper-color, 0.84);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-}
-
-header > nav.group {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 2.6rem;
-  width: auto;
-  padding-top: 0;
-}
-
-header > nav.group:after { display: none; }
-
-header > nav a {
-  float: none;
-  padding: 1.25rem 0 1.15rem;
-  font-family: $body-font;
-  font-size: 1.1rem;
-  line-height: 1.6rem;
-  letter-spacing: 0.16em;
-  box-shadow: inset 0 -2px 0 transparent;
-  transition: color 0.2s ease, box-shadow 0.2s ease;
-}
-
-nav.group a.active:before, nav.group a.active:after { content: none; }
-
-header > nav a.active {
-  color: $contrast-hover-color;
-  box-shadow: inset 0 -2px 0 $paper-highlight;
-}
-
-// --------- Sections ---------
-
-.resume-section {
-  padding: 1.25rem 0 2.75rem;
-}
-
-.resume-intro__layout {
+.masthead__inner, .page-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 13.5rem;
-  grid-template-areas: "identity portrait" "bio portrait";
+  grid-template-columns: 15.3rem minmax(0, 1fr);
+  column-gap: clamp(2.25rem, 6vw, 5.5rem);
+}
+.masthead__inner { align-items: center; }
+.site-name {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  color: $ink;
+  font-size: 2.15rem;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.site-name span {
+  color: $muted;
+  font-size: 1.28rem;
+  letter-spacing: .07em;
+}
+.masthead a:hover { text-decoration: none; }
+nav {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.3rem, 3vw, 2.75rem);
+}
+nav a {
+  padding: 1.75rem 0 1.55rem;
+  border-bottom: 2px solid transparent;
+  color: $muted;
+  font: 500 .98rem/1.4 $sans-font;
+}
+nav a:hover, nav a[aria-current] { color: $accent; }
+nav a[aria-current] { border-bottom-color: currentColor; }
+
+.page-layout {
   align-items: start;
-  gap: 0 2.5rem;
-  width: calc(80% + 2.8rem);
-  max-width: 58.8rem;
+  margin-top: 2.85rem;
 }
-
-.resume-intro__identity {
-  grid-area: identity;
-  min-width: 0;
+.profile {
+  position: sticky;
+  top: 7.5rem;
+  align-self: start;
+  color: $muted;
+  line-height: 1.4;
 }
-
-.resume-intro__identity > p, p.resume-lede {
-  width: auto;
-  padding-right: 0;
+.portrait {
+  width: 11.6rem;
+  padding: 5px;
+  border: 1px solid #d6dde1;
+  border-radius: 4px;
+  box-shadow: 0 3px 8px rgba(28, 50, 72, .06);
 }
-
-figure.resume-portrait {
-  grid-area: portrait;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: none;
-  margin: 3rem 0 0;
-  padding: 0.65rem 0.65rem 1rem;
-  background: $mat-color;
-  border: 0.4rem solid $card-color;
-  outline: 1px solid rgba($border-color, 0.75);
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgba($border-color, 0.45), 0 2px 4px rgba($text-color, 0.08), 0 16px 28px -18px rgba($text-color, 0.35);
-}
-
-.resume-portrait img {
+.portrait img {
   display: block;
   width: 100%;
   height: auto;
-  box-sizing: border-box;
-  border: 1px solid rgba($border-color, 0.35);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 36%;
 }
-
-h1.resume-name {
-  margin: 2.5rem 0 0;
-  font-size: 3.6rem;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
+.profile__text { margin-top: 1.3rem; }
+.profile__role {
+  font-size: 1.45rem;
+  color: $ink;
+  margin-bottom: .12rem;
 }
-
-// ET Book has no CJK glyphs, so the Chinese name falls through to the serif CJK fonts in $body-font.
-.resume-name-zh {
-  margin-left: 0.35em;
-  font-size: 0.62em;
-  letter-spacing: 0.12em;
-  color: $muted-color;
+.contacts {
+  display: grid;
+  gap: .85rem;
+  margin-top: 1.45rem;
+  font: .935rem/1.5 $sans-font;
 }
-
-p.resume-tagline {
-  margin-top: 0.8rem;
-  font-style: italic;
-  font-size: 1.6rem;
-  line-height: 2.2rem;
-  color: $muted-color;
-}
-
-.resume-contact {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4rem;
-  margin-top: 1.1rem;
-  font-size: 1.25rem;
-  line-height: 1.9rem;
-}
-
-.resume-profiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.5rem;
-}
-
-.resume-contact a {
+.contacts a {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: .65rem;
 }
-
-.social-icon {
-  display: inline-block;
-  flex: none;
-  width: 1em;
-  height: 1em;
+.social-icon, .contacts [class^="icon-"] {
+  flex: 0 0 1rem;
+  height: 1rem;
+  width: 1rem;
+  font-size: 1rem;
   fill: currentColor;
-  vertical-align: -0.12em;
 }
-
-.resume-contact [class^="icon-"], .resume-contact .social-icon { font-size: 0.9em; }
-
-p.resume-lede {
-  grid-area: bio;
-  margin-top: 2.2rem;
+main { min-width: 0; }
+main section + section { margin-top: 2.6rem; }
+h2 {
+  font-size: 1.95rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.015em;
 }
-
-.interest-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1rem;
-  margin-top: 1.6rem;
-}
-
-.interest-label {
-  font-style: italic;
-  font-size: 1.3rem;
-  color: $muted-color;
-}
-
-ul.interest-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  width: auto;
-  margin: 0;
-  padding: 0;
-  -webkit-padding-start: 0;
-  -webkit-padding-end: 0;
-}
-
-ul.interest-list li {
-  margin: 0;
-  padding: 0 0.95rem;
-  font-size: 1.2rem;
-  line-height: 2rem;
-  letter-spacing: 0.02em;
-  color: $contrast-hover-color;
-  background-color: rgba($paper-highlight, 0.32);
-  border: 1px solid rgba($paper-highlight, 0.85);
-  border-radius: 999px;
-}
-
-h2.section-title {
-  margin: 0 0 2rem;
-  font-size: 2.3rem;
-  line-height: 1.3;
-}
-
-// --------- Timelines ---------
-// --tl-gap is the indent reserved for the rule; --tl-x is the rule's offset inside that indent.
-
-ol.timeline {
-  --tl-gap: 2.8rem;
-  --tl-x: 0.6rem;
-  position: relative;
-  width: 55%;
-  margin: 0;
-  padding: 0 0 0 var(--tl-gap);
-  -webkit-padding-start: var(--tl-gap);
-  -webkit-padding-end: 0;
-  list-style: none;
-}
-
-ol.timeline:before {
-  content: "";
-  position: absolute;
-  top: 0.4rem;
-  bottom: 0.4rem;
-  left: var(--tl-x);
-  width: 1px;
-  background: linear-gradient(to bottom, rgba($border-color, 0), $border-color 1.5rem, $border-color calc(100% - 1.5rem), rgba($border-color, 0));
-}
-
-ol.timeline > li {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  line-height: inherit;
-}
-
-ol.timeline > li + li { margin-top: 2.2rem; }
-
-ol.timeline p {
-  width: auto;
-  margin: 0;
-  padding-right: 0;
-}
-
-ol.timeline > li.timeline-entry:before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  top: 0.475rem;
-  left: calc(var(--tl-x) - var(--tl-gap) - 0.425rem + 0.5px);
-  box-sizing: border-box;
-  width: 0.85rem;
-  height: 0.85rem;
-  border: 2px solid $contrast-color;
-  border-radius: 50%;
-  background-color: $paper-color;
-  box-shadow: 0 0 0 0.3rem $paper-color;
-}
-
-ol.timeline > li.is-current:before {
-  background-color: $contrast-color;
-  box-shadow: 0 0 0 0.3rem $paper-color, 0 0 0 0.55rem rgba($paper-highlight, 0.55);
-}
-
-// The italic ET Book face carries old-style figures, which suits dates.
-p.timeline-when {
-  font-style: italic;
-  font-size: 1.3rem;
-  line-height: 1.8rem;
-  letter-spacing: 0.02em;
-  color: $muted-color;
-}
-
-p.experience-org {
-  margin-top: 0.2rem;
-  font-size: 1.75rem;
-  line-height: 2.5rem;
-}
-
-p.experience-detail {
-  font-style: italic;
-  font-size: 1.25rem;
-  line-height: 1.8rem;
-  color: $muted-color;
-}
-
-.org-entry {
+main > section:not(.library) > h2 {
   display: flex;
   align-items: center;
-  gap: 1.2rem;
+  gap: 1.15rem;
+  margin-bottom: 1.1rem;
 }
-
-.org-entry__text { min-width: 0; }
-
-.org-logo {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 3.6rem;
-  height: 3.6rem;
-  padding: 0.45rem;
-  background-color: $mat-color;
-  border: 1px solid rgba($border-color, 0.55);
-  border-radius: 0.6rem;
-  box-shadow: 0 1px 2px rgba($text-color, 0.06), 0 6px 14px -10px rgba($text-color, 0.35);
-}
-
-.org-logo img {
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-}
-
-// --------- Publication cards ---------
-
-ol.timeline--papers {
-  width: 80%;
-  max-width: 56rem;
-}
-
-ol.timeline--papers > li.timeline-entry:before {
-  top: 2rem;
-  left: calc(var(--tl-x) - var(--tl-gap) - 0.35rem + 0.5px);
-  width: 0.7rem;
-  height: 0.7rem;
-  border: none;
-  background-color: $contrast-color;
-}
-
-// Short tick that hangs each card on the rule.
-ol.timeline--papers > li.timeline-entry:after {
+main > section:not(.library) > h2::after {
   content: "";
-  position: absolute;
-  top: 2.35rem;
-  left: calc(var(--tl-x) - var(--tl-gap));
-  width: calc(var(--tl-gap) - var(--tl-x));
   height: 1px;
-  background-color: $border-color;
+  flex: 1;
+  background-color: $line;
 }
-
-.paper-card {
+.introduction {
+  font-size: 1.25rem;
+  line-height: 1.48;
+}
+.introduction p + p { margin-top: .6rem; }
+.introduction em { color: $accent; }
+.venue-index {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  align-items: baseline;
+}
+.venue-index ul {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: flex-start;
-  padding: 1.3rem;
-  background-color: $card-color;
-  border: 1px solid rgba($border-color, 0.55);
-  border-radius: 3px;
-  box-shadow: 0 1px 2px rgba($text-color, 0.06), 0 12px 26px -18px rgba($text-color, 0.3);
-  transition: box-shadow 0.25s ease;
+  flex-wrap: wrap;
+  gap: .45rem 1.4rem;
+  font-size: 1.125rem;
 }
-
-.paper-card:hover {
-  box-shadow: 0 1px 2px rgba($text-color, 0.08), 0 18px 34px -18px rgba($text-color, 0.38);
+.library-link {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  font: 500 .95rem/1.5 $sans-font;
 }
+.library-link span { font-size: 1.2rem; line-height: 1; }
 
-.paper-card__thumb {
-  flex: 0 0 36%;
-  align-self: center;
-  max-width: 18rem;
-  aspect-ratio: 3 / 2;
+.experience-list, .award-list {
+  display: grid;
+  row-gap: 1.1rem;
+}
+.experience-list li, .award-list li {
   display: flex;
   align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  padding: 0.5rem;
-  background-color: $mat-color;
-  border: 1px solid rgba($border-color, 0.5);
-  box-shadow: 0 1px 3px rgba($text-color, 0.08);
+  gap: 1rem;
 }
-
-.paper-card__thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.org-logo {
+  flex-shrink: 0;
+  width: 2.55rem;
+  height: 2.55rem;
   object-fit: contain;
 }
-
-// The repeating rules line up with the $card-rule line boxes of the text, like ruled letter paper.
-.paper-card__body {
-  flex: 1 1 auto;
-  align-self: stretch;
-  min-width: 0;
-  margin-left: 1.4rem;
-  padding-left: 1.4rem;
-  border-left: 1px solid rgba($contrast-color, 0.28);
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent calc(#{$card-rule} - 1px), rgba($border-color, 0.3) calc(#{$card-rule} - 1px), rgba($border-color, 0.3) $card-rule);
-}
-
-.paper-card p, .paper-card h3 {
-  width: auto;
-  margin: 0;
-  padding: 0;
-}
-
-p.paper-card__venue {
-  font-size: 1rem;
-  line-height: $card-rule;
-}
-
-p.paper-card__venue span {
-  display: inline-block;
-  padding: 0 0.6rem;
-  font-size: 1.15rem;
-  line-height: 1.6rem;
-  vertical-align: middle;
-  letter-spacing: 0.04em;
-  color: $contrast-color;
-  background-color: $card-color;
-  border: 1px solid rgba($contrast-color, 0.55);
-  border-radius: 2px;
-}
-
-h3.paper-card__title {
-  font-style: normal;
+h3 {
+  color: $ink;
   font-weight: 400;
-  font-size: 1.55rem;
-  line-height: $card-rule;
+  font-size: 1.3rem;
+  line-height: 1.3;
 }
-
-h3.paper-card__title a { color: $text-color; }
-
-h3.paper-card__title a:hover, h3.paper-card__title a:focus { color: $contrast-color; }
-
-p.paper-card__authors {
-  font-size: 1.2rem;
-  line-height: $card-rule;
-  color: $muted-color;
+.experience-list p, .award-list p {
+  margin-top: .12rem;
+  color: $muted;
+  font-size: 1.075rem;
+  line-height: 1.4;
 }
+.dates, .award-list time {
+  color: $muted;
+  margin-left: auto;
+  flex: none;
+  font: .915rem/1.55 $sans-font;
+  font-variant-numeric: tabular-nums;
+}
+.award-list time { align-self: start; margin-top: .18rem; }
 
-p.paper-card__authors strong {
-  font-weight: 700;
-  color: $text-color;
+.library-heading, .paper-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#paper-count {
+  color: $muted;
+  font: .95rem $sans-font;
+  margin-right: auto;
+}
+.figure-toggle {
+  flex: none;
+  border: 0;
+  padding: .5rem 0;
+  background: none;
+  font: .925rem/1.3 $sans-font;
+  color: $accent;
+  cursor: pointer;
+}
+.figure-toggle:hover { text-decoration: underline; text-underline-offset: .18em; }
+.without-figures .paper-card__thumb { display: none; }
+.without-figures .paper-card { padding: 1.1rem 0; }
+.without-figures .paper-card__body { width: 100%; }
+.paper-filters {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin: 1.35rem 0 .55rem;
+  font: .925rem/1.5 $sans-font;
+}
+.paper-filters label { min-width: 0; }
+.search-field { flex: 1; }
+.paper-filters select, .paper-filters input[type="search"] {
+  height: 2.55rem;
+  padding: 0 .7rem;
+  width: 100%;
+  background: white;
+  color: $ink;
+  font: inherit;
+  border: 1px solid #bdcbd2;
+  border-radius: 5px;
+}
+.paper-filters select { padding-right: .4rem; }
+.first-author-filter {
+  display: flex;
+  gap: .45rem;
+  align-items: center;
+  cursor: pointer;
+}
+.first-author-filter input {
+  margin: 0;
+  width: 1rem;
+  height: 1rem;
+  accent-color: $accent;
+}
+.filter-feedback { margin-top: .8rem; color: $muted; font: .9rem/1.5 $sans-font; }
+.filter-feedback button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $accent;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+.paper-card {
+  display: flex;
+  align-items: start;
+  gap: 1.4rem;
+  padding: 1.65rem 0;
+  border-bottom: 1px solid $line;
+}
+.paper-card__thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 25%;
+  padding: .35rem;
+  margin-top: .2rem;
+  border: 1px solid $line;
+  border-radius: 3px;
+  background-color: white;
+}
+.paper-card__thumb img { display: block; width: 100%; height: auto; }
+.paper-card__body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.paper-card__meta {
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-bottom: .4rem;
+  font: .9rem/1.4 $sans-font;
+  color: $muted;
+}
+.paper-card__venue { margin-right: auto; }
+.paper-card__venue strong { color: $accent; font-weight: 600; }
+.paper-card__title { font-size: 1.36rem; line-height: 1.22; }
+.paper-card__title a { color: $ink; }
+.paper-card__title a:hover { color: $accent; }
+.paper-card__authors {
+  color: $muted;
+  margin-top: .45rem;
+  font-size: 1.025rem;
+  line-height: 1.47;
+}
+.paper-card__authors strong {
   white-space: nowrap;
+  font-weight: 700;
+  color: $ink;
   text-decoration: underline solid #000;
   text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+  text-underline-offset: .16em;
   text-decoration-skip-ink: none;
 }
-
-// Raised with relative positioning so the marker never grows the ruled line box.
-.paper-card sup {
-  position: relative;
-  top: -0.5em;
-  margin-left: 0.05em;
-  font-size: 0.72em;
-  line-height: 0;
-  vertical-align: baseline;
-}
-
-p.paper-card__note {
+.paper-card sup { line-height: 0; }
+.paper-card__note {
+  margin-top: .35rem;
   font-style: italic;
-  font-size: 1.05rem;
-  line-height: $card-rule;
-  color: $muted-color;
+  color: $muted;
+  font-size: .98rem;
 }
-
-.paper-card__links {
+footer {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.3rem;
-  font-size: 1.05rem;
-  line-height: $card-rule;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  justify-content: space-between;
+  margin-top: 3.25rem;
+  padding: 1.4rem 0 1.7rem;
+  border-top: 1px solid $line;
+  color: $muted;
+  font: .875rem/1.4 $sans-font;
 }
-
-.paper-card__links a:after { content: "\2009\2197"; }
-
-.credits { font-family: $body-font; }
-
-// The resume uses the full column instead of reserving Tufte's right-hand sidenote space.
-@media screen and (min-width: 761px) {
-  body {
-    width: calc(100% - 6rem);
-    max-width: 58.8rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 0;
-  }
-  .resume-intro__layout { width: 100%; }
-  ol.timeline--papers {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-  }
-  body > footer { width: 100%; }
+@media (max-height: 700px) {
+  .profile { position: static; }
 }
-
-@media screen and (max-width: 760px) {
-  header > nav.group { column-gap: 1.6rem; }
-  header > nav a { letter-spacing: 0.1em; }
-  h1.resume-name { margin-top: 2.2rem; font-size: 3rem; }
-  .resume-intro__layout {
-    width: 94%;
-    grid-template-columns: minmax(0, 1fr) 12rem;
-    gap: 0 2rem;
-  }
-  figure.resume-portrait { margin-top: 2.7rem; }
-  ol.timeline, ol.timeline--papers {
-    --tl-gap: 2.3rem;
-    --tl-x: 0.5rem;
-    width: 92%;
-    max-width: none;
-  }
-  .paper-card { padding: 1rem; }
-  .paper-card__thumb { padding: 0.35rem; }
-  .paper-card__body { margin-left: 1rem; padding-left: 1rem; }
-  ol.timeline--papers > li.timeline-entry:before { top: 1.7rem; }
-  ol.timeline--papers > li.timeline-entry:after { top: 2.05rem; }
+@media (max-width: 1030px) {
+  .page-width { width: 92%; }
+  .page-layout, .masthead__inner { gap: 2rem; grid-template-columns: 14rem minmax(0, 1fr); }
+  .contacts { font-size: .86rem; }
+  nav { justify-content: space-between; gap: .5rem; }
+  .paper-filters { flex-wrap: wrap; }
+  .paper-filters .search-field { flex: 1 0 55%; }
 }
-
-@media screen and (max-width: 600px) {
-  .resume-intro__layout {
-    width: 90%;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "identity" "portrait" "bio";
-    gap: 1.75rem;
+@media (max-width: 830px) {
+  html { scroll-padding-top: 7.5rem; }
+  .page-width { width: 91%; max-width: 43rem; }
+  .page-layout, .masthead__inner { grid-template-columns: 1fr; }
+  .masthead__inner { gap: .5rem; padding-top: 1rem; }
+  .site-name { font-size: 2rem; }
+  nav a { padding: .65rem 0 .9rem; }
+  .page-layout { margin-top: 1.8rem; gap: 2.25rem; }
+  .profile {
+    position: static;
+    display: grid;
+    align-items: center;
+    grid-template-areas: "photo details" "photo contacts";
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: .7rem 1.5rem;
   }
-  figure.resume-portrait {
-    width: 14.5rem;
-    max-width: 100%;
+  .portrait { width: 100%; grid-area: photo; }
+  .profile__text { grid-area: details; margin: 0; }
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem 1rem;
     margin: 0;
-    justify-self: center;
+    grid-area: contacts;
   }
-  p.resume-lede { margin-top: 0; }
+  .contacts li:first-child { width: 100%; }
+  .contacts a { gap: .38rem; }
+  .profile__role { font-size: 1.3rem; }
+  .library-page .profile { display: none; }
 }
-
-// Phone widths: the four nav items need tighter spacing to stay on one line, and a side-by-side
-// card would leave the title too narrow, so the figure moves on top.
-@media screen and (max-width: 540px) {
-  header > nav.group {
-    width: 94%;
-    justify-content: space-between;
-    column-gap: 0.6rem;
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .page-width { width: 90%; }
+  .site-name { font-size: 1.85rem; }
+  .site-name span { font-size: 1.15rem; }
+  .venue-index ul { gap: .5rem 1.2rem; font-size: 1.05rem; }
+  .library-heading { gap: .6rem; flex-wrap: wrap; }
+  .figure-toggle, #paper-count { font-size: .85rem; }
+  nav a { font-size: clamp(.75rem, 3.45vw, .93rem); }
+  .page-layout { margin-top: 1.5rem; gap: 1.95rem; }
+  .profile {
+    grid-template-areas: "details photo" "contacts contacts";
+    grid-template-columns: minmax(0, 1fr) 6.7rem;
+    gap: .85rem 1rem;
   }
-  header > nav a {
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
+  .portrait { padding: 3px; }
+  .contacts { gap: .55rem 1.1rem; }
+  .contacts a { min-height: 1.55rem; }
+  h2 { font-size: 1.7rem; }
+  main > section:not(.library) > h2 { margin-bottom: .95rem; }
+  .introduction { font-size: 1.125rem; }
+  main section + section { margin-top: 2rem; }
+  h3 { font-size: 1.175rem; }
+  .experience-list li, .award-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem .75rem;
   }
-  .org-logo { width: 3.2rem; height: 3.2rem; padding: 0.4rem; }
-  .paper-card { flex-direction: column; }
-  .paper-card__thumb {
-    flex: none;
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 16 / 9;
-  }
-  .paper-card__body {
-    align-self: stretch;
-    margin: 0.9rem 0 0;
-    padding-left: 0;
-    border-left: none;
-  }
+  .experience-list li { grid-template-columns: 2.35rem minmax(0, 1fr); }
+  .org-logo { grid-row: 1 / 3; align-self: start; width: 2.35rem; height: 2.35rem; }
+  .dates, .award-list time { margin: 0; font-size: .85rem; }
+  .dates { grid-column: 2; }
+  .experience-list p, .award-list p { font-size: 1rem; }
+  .paper-filters { gap: .7rem .9rem; }
+  .paper-filters .search-field { flex-basis: 100%; }
+  .paper-filters select, .paper-filters input[type="search"] { font-size: 1rem; }
+  .paper-card { gap: .95rem; flex-direction: column-reverse; padding-block: 1.25rem; }
+  .paper-card__title { font-size: 1.24rem; }
+  .paper-card__body { width: 100%; }
+  .paper-card__thumb { width: 100%; max-width: 16rem; }
 }
-
-@media screen and (max-width: 359px) {
-  header > nav a {
-    font-size: 0.9rem;
-    letter-spacing: 0;
-  }
+@media (max-width: 360px) {
+  nav { gap: .35rem; }
+  nav a { font-size: .71rem; }
+  .contacts { gap: .35rem .7rem; font-size: .82rem; }
+}
+@media print {
+  .masthead, .profile { position: static; }
+  .page-layout { grid-template-columns: 11rem 1fr; }
+  .portrait { width: 8rem; }
+  nav, footer, .paper-filters, .library-link { display: none; }
+  .print-footer { display: block !important; }
+  .paper-card, .award-list li, .experience-list li { break-inside: avoid; }
 }

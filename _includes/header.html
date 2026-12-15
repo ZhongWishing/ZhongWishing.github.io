@@ -1,9 +1,12 @@
-<!--- Header and nav template site-wide -->
-<header>
-  <nav class="group" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#internships">Internships</a>
-    <a href="#publications">Publications</a>
-  </nav>
+<header class="masthead">
+  <div class="page-width masthead__inner">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.author | escape }}{% if site.author_zh %} <span lang="zh-CN">{{ site.author_zh }}</span>{% endif %}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}#about" data-section="about"{% if page.url == '/' %} aria-current="location"{% endif %}>About</a>
+      <a href="{{ '/publications/' | relative_url }}"{% if page.url == '/publications/' %} aria-current="page"{% endif %}>Publications</a>
+      <a href="{{ '/' | relative_url }}#education" data-section="education">Education</a>
+      <a href="{{ '/' | relative_url }}#internships" data-section="internships">Internships</a>
+      {% if site.data.awards.size > 0 %}<a href="{{ '/' | relative_url }}#awards" data-section="awards">Awards</a>{% endif %}
+    </nav>
+  </div>
 </header>

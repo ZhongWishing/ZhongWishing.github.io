@@ -1,0 +1,18 @@
+<aside class="profile" aria-label="{{ site.author | escape }}’s profile">
+  <figure class="portrait">
+    <img src="{{ '/assets/photos/jian-zhong-portrait.jpg' | relative_url }}" alt="Portrait of {{ site.author | escape }}" width="780" height="1134" decoding="async">
+  </figure>
+  <div class="profile__text">
+    {% assign affiliation = site.tagline | split: ' · ' %}
+    <p class="profile__role">{{ affiliation | first | escape }}</p>
+    <p>{{ affiliation | slice: 1, 2 | join: ' · ' | escape | replace: ', ', '<br>' }}</p>
+  </div>
+  <ul class="contacts">
+    {% if site.email %}
+      <li><a href="mailto:{{ site.email | escape }}"><span class="icon-mail3" aria-hidden="true"></span>{{ site.email | escape }}</a></li>
+    {% endif %}
+    {% for entry in site.data.social %}
+      <li><a href="{{ entry.link | escape }}" target="_blank" rel="noopener noreferrer">{% include social-icon.html icon=entry.icon %}{{ entry.label | escape }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>

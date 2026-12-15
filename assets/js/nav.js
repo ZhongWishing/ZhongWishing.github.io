@@ -1,44 +1,106 @@
-(function () {
-  var links = Array.prototype.slice.call(document.querySelectorAll('header nav a[href^="#"]'));
-  var sections = links.map(function (link) {
-    return document.getElementById(link.hash.slice(1));
-  });
-  if (!links.length || sections.indexOf(null) !== -1) return;
+(() => {
+  const navigation = document.querySelector('nav[aria-label="Main"]');
+  const links = [...navigation.querySelectorAll('[data-section]')];
+  const sections = links.map(link => document.getElementById(link.dataset.section));
+  const library = document.querySelector('.library');
 
-  var header = document.querySelector('body > header');
-  var ticking = false;
-
-  function update() {
-    ticking = false;
-    var threshold = (header ? header.offsetHeight : 0) + window.innerHeight * 0.2;
-    var current = 0;
-    sections.forEach(function (section, i) {
-      if (section.getBoundingClientRect().top <= threshold) current = i;
-    });
-    // A short last section can never reach the threshold, so the page bottom selects it.
-    var scrolled = window.pageYOffset || document.documentElement.scrollTop;
-    if (scrolled > 0 && window.innerHeight + scrolled >= document.documentElement.scrollHeight - 2) {
-      current = sections.length - 1;
-    }
-    links.forEach(function (link, i) {
-      var active = i === current;
-      link.classList.toggle('active', active);
-      if (active) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
+  if (!library) {
+    const setCurrent = id => {
+      for (const link of links) {
+        if (link.dataset.section === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
       }
-    });
-  }
+    };
 
-  function requestUpdate() {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(update);
+    // A short page can show several sections at once. Prefer the requested one.
+    function highlight() {
+      const top = navigation.getBoundingClientRect().bottom;
+      const target = sections.find(section => '#' + section.id === location.hash);
+      if (target && target.getBoundingClientRect().top >= top - 4 &&
+          target.getBoundingClientRect().top < window.innerHeight) {
+        setCurrent(target.id);
+        return;
+      }
+      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        setCurrent(sections[sections.length - 1].id);
+        return;
+      }
+      const visible = sections.filter(section => section.getBoundingClientRect().top <= top + 64);
+      setCurrent((visible.pop() || sections[0]).id);
     }
+
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#publications') location.replace(document.querySelector('.library-link').href);
+      else highlight();
+    });
+    window.addEventListener('scroll', highlight, { passive: true });
+    window.addEventListener('resize', highlight);
+    highlight();
+    return;
   }
 
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  update();
+  const form = library.querySelector('.paper-filters');
+  const { query, year, first } = form.elements;
+  const count = library.querySelector('#paper-count');
+  const feedback = library.querySelector('.filter-feedback');
+  const empty = library.querySelector('.no-results');
+  const figureToggle = library.querySelector('.figure-toggle');
+  const params = new URLSearchParams(location.search);
+  query.value = params.get('q') || '';
+  if ([...year.options].some(option => option.value === params.get('year'))) {
+    year.value = params.get('year');
+  }
+  first.checked = params.get('first') === '1';
+
+  function showFigures(visible) {
+    library.classList.toggle('without-figures', !visible);
+    figureToggle.textContent = visible ? 'Hide figures' : 'Show figures';
+  }
+
+  showFigures(!window.matchMedia('(max-width: 600px)').matches);
+  figureToggle.hidden = false;
+  figureToggle.addEventListener('click', () => showFigures(library.classList.contains('without-figures')));
+
+  const normalize = value => value.toLowerCase().replace(/\s+/g, ' ').trim();
+  const papers = [...library.querySelectorAll('.paper-card')].map(card => ({
+    card,
+    text: normalize(card.textContent)
+  }));
+  function filter() {
+    const terms = normalize(query.value).split(' ');
+    let matches = 0;
+    for (const { card, text } of papers) {
+      const visible = (!year.value || year.value === card.dataset.year) &&
+        (!first.checked || card.dataset.rank === '1') &&
+        terms.every(term => text.includes(term));
+      card.hidden = !visible;
+      if (visible) matches++;
+    }
+    count.textContent = matches === papers.length
+      ? matches + (matches === 1 ? ' paper' : ' papers')
+      : matches + ' of ' + papers.length;
+    empty.hidden = matches > 0;
+    feedback.hidden = !query.value.trim() && !year.value && !first.checked;
+  }
+
+  function updateFilters() {
+    const url = new URL(location.href);
+    for (const [name, value] of [['q', query.value.trim()], ['year', year.value], ['first', first.checked ? '1' : '']]) {
+      if (value) url.searchParams.set(name, value);
+      else url.searchParams.delete(name);
+    }
+    history.replaceState(null, '', url);
+    filter();
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  form.addEventListener('input', updateFilters);
+  feedback.querySelector('button').addEventListener('click', () => {
+    form.reset();
+    updateFilters();
+    query.focus();
+  });
+  window.addEventListener('pageshow', filter);
+  form.hidden = false;
+  filter();
 })();
