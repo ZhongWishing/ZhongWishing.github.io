@@ -18,7 +18,11 @@ layout: default
       {% assign paper = venue.items | first %}
       {% assign year_suffix = ' ' | append: paper.year %}
       {% assign acronym = venue.name | remove: year_suffix %}
-      <li><a href="{{ '/publications/' | relative_url }}?q={{ acronym | url_encode }}&amp;year={{ paper.year }}">{{ acronym | escape }} {{ paper.year }}{% if paper.note == 'Workshop' or paper.note == 'Findings' %} {{ paper.note }}{% endif %}</a></li>
+      <li>
+        <a href="{{ '/publications/' | relative_url }}?q={{ acronym | url_encode }}&amp;year={{ paper.year }}">
+          {{ acronym | escape }} {{ paper.year }}{% if paper.note == 'Workshop' or paper.note == 'Findings' %} <span>{{ paper.note }}</span>{% endif %}
+        </a>
+      </li>
     {% endfor %}
   </ul>
 </section>

@@ -9,7 +9,7 @@
       <span class="visually-hidden">Search by title, author or venue</span>
       <input type="search" placeholder="Search by title, author or venue" autocomplete="off" name="query">
     </label>
-    <label>
+    <label class="year-field">
       <span class="visually-hidden">Publication year</span>
       <select name="year">
         <option value="">All years</option>
@@ -102,9 +102,11 @@
           {% if paper.authors %}
             <p class="paper-card__authors">
               {%- for name in paper.authors -%}
-                {%- if name == site.author -%}<strong>{{ name | escape }}</strong>{%- else -%}{{ name | escape }}{%- endif -%}
-                {%- if paper.equal_contribution contains name -%}<sup>*</sup>{%- endif -%}
-                {%- unless forloop.last -%}, {% endunless -%}
+                <span class="author-name">
+                  {%- if name == site.author -%}<strong>{{ name | escape }}</strong>{%- else -%}{{ name | escape }}{%- endif -%}
+                  {%- if paper.equal_contribution contains name -%}<sup>*</sup>{%- endif -%}
+                  {%- unless forloop.last -%},{%- endunless -%}
+                </span>{% unless forloop.last %}{{ " " }}{% endunless %}
               {%- endfor -%}
             </p>
             {% if paper.equal_contribution %}<p class="paper-card__note"><sup>*</sup>Equal contribution</p>{% endif %}
