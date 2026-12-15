@@ -53,7 +53,7 @@ layout: default
       <li>
         <div>
           <h3>{{ award.title | escape }}</h3>
-          <p>{{ award.event | escape }}</p>
+          {% if award.event and award.event != empty %}<p>{{ award.event | escape }}</p>{% endif %}
         </div>
         <time datetime="{{ award.date }}">{{ award.date | append: '-01' | date: "%b %Y" }}</time>
       </li>
