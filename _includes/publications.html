@@ -17,9 +17,14 @@
         {% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
       </select>
     </label>
-    <label class="first-author-filter">
-      <input type="checkbox" name="first"> First or co-first author
-    </label>
+    <div class="paper-filter-options">
+      <label>
+        <input type="checkbox" name="first"> First or co-first author
+      </label>
+      <label>
+        <input type="checkbox" name="ccf" value="A"> CCF A only
+      </label>
+    </div>
   </form>
   <p class="filter-feedback" hidden>
     <span class="no-results" hidden>No matching publications.</span>
@@ -77,7 +82,7 @@
       {%- assign paper = site.data.publications[paper_index] -%}
       {%- assign paper_year = paper.year | append: "" -%}
       {%- assign author_position = key | slice: 1, 5 | plus: 0 -%}
-      <li class="paper-card" data-year="{{ paper.year }}" data-rank="{{ author_position }}">
+      <li class="paper-card" data-year="{{ paper.year }}" data-rank="{{ author_position }}"{% if paper.ccf_grade %} data-ccf-grade="{{ paper.ccf_grade | escape }}"{% endif %}>
         {% if paper.image %}
           {% if paper.url %}
             <a class="paper-card__thumb" href="{{ paper.url | escape }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">

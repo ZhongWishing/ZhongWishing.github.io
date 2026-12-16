@@ -269,7 +269,7 @@ h3 {
   margin: 1.25rem 0 .5rem;
   font: .9375rem/1.4 $sans-font;
 }
-.paper-filters label { min-width: 0; min-height: 2.625rem; }
+.paper-filters > label { min-width: 0; min-height: 2.625rem; }
 .paper-filters select, .paper-filters input[type="search"] {
   display: block;
   height: 2.625rem;
@@ -305,13 +305,20 @@ h3 {
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
-.first-author-filter {
+.paper-filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+}
+.paper-filter-options label {
   display: flex;
   gap: .55rem;
   align-items: center;
+  min-height: 1.75rem;
   cursor: pointer;
 }
-.first-author-filter input {
+.paper-filter-options input {
+  flex-shrink: 0;
   margin: 0;
   width: 1rem;
   height: 1rem;
@@ -428,9 +435,11 @@ footer {
   .contacts { font-size: .86rem; }
   nav { justify-content: space-between; gap: .5rem; }
 }
-@media (min-width: 831px) and (max-width: 1030px), (max-width: 680px) {
+@media (max-width: 1150px) {
   .paper-filters { grid-template-columns: 7.5rem 1fr; gap: .75rem 1.25rem; }
   .paper-filters .search-field { grid-column: 1 / -1; }
+}
+@media (min-width: 831px) and (max-width: 1030px), (max-width: 680px) {
   .venue-index ul { display: grid; grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 830px) {
@@ -513,7 +522,7 @@ footer {
   .figure-toggle, #paper-count { font-size: .825rem; }
   .paper-filters { grid-template-columns: 7rem 1fr; gap: .6rem .75rem; }
   .year-field select { padding: 0 2rem 0 .7rem; }
-  .first-author-filter { font-size: .86rem; gap: .4rem; }
+  .paper-filter-options label { font-size: .86rem; gap: .4rem; }
 }
 @media print {
   .masthead, .profile { position: static; }

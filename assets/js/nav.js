@@ -40,7 +40,7 @@
   }
 
   const form = library.querySelector('.paper-filters');
-  const { query, year, first } = form.elements;
+  const { query, year, first, ccf } = form.elements;
   const count = library.querySelector('#paper-count');
   const feedback = library.querySelector('.filter-feedback');
   const empty = library.querySelector('.no-results');
@@ -51,6 +51,7 @@
     year.value = params.get('year');
   }
   first.checked = params.get('first') === '1';
+  ccf.checked = params.get('ccf') === ccf.value;
 
   function showFigures(visible) {
     library.classList.toggle('without-figures', !visible);
@@ -72,6 +73,7 @@
     for (const { card, text } of papers) {
       const visible = (!year.value || year.value === card.dataset.year) &&
         (!first.checked || card.dataset.rank === '1') &&
+        (!ccf.checked || card.dataset.ccfGrade === ccf.value) &&
         terms.every(term => text.includes(term));
       card.hidden = !visible;
       if (visible) matches++;
@@ -80,12 +82,18 @@
       ? matches + (matches === 1 ? ' paper' : ' papers')
       : matches + ' of ' + papers.length;
     empty.hidden = matches > 0;
-    feedback.hidden = !query.value.trim() && !year.value && !first.checked;
+    feedback.hidden = !query.value.trim() && !year.value && !first.checked && !ccf.checked;
   }
 
   function updateFilters() {
     const url = new URL(location.href);
-    for (const [name, value] of [['q', query.value.trim()], ['year', year.value], ['first', first.checked ? '1' : '']]) {
+    const filters = [
+      ['q', query.value.trim()],
+      ['year', year.value],
+      ['first', first.checked ? '1' : ''],
+      ['ccf', ccf.checked ? ccf.value : '']
+    ];
+    for (const [name, value] of filters) {
       if (value) url.searchParams.set(name, value);
       else url.searchParams.delete(name);
     }
