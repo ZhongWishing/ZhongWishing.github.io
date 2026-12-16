@@ -25,8 +25,12 @@
   ccf_grade: A
   year: 2027
   authors: [Jian Zhong, Meiping Wang, Zeyu Liu, Rongduo Han, Shunye Tang, Pingchuan Cao, Guohuan Xie, Houlin Wei, Ziyang Wu, Tianyu Lin, Xudong Li, Huihui Yuan, lvjianhong, Wei Wang, Haining Zhang]
+  url: https://arxiv.org/abs/2612.24061
   image: /assets/papers/tutorforge.webp
   image_alt: "TutorForge Figure 1: tutor-supplied reasoning versus learner-produced reasoning for mastery credit"
+  links:
+    - name: arXiv
+      url: https://arxiv.org/abs/2612.24061
 
 - title: "MESA: Verification-First Evidence Seeking for Personalized Memory Retrieval in LLM-Based Information Access"
   venue: AAAI 2027
