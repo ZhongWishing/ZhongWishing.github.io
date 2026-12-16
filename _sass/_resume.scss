@@ -170,6 +170,7 @@ main > section:not(.library) > h2::after {
   line-height: 1.68;
   text-wrap: pretty;
 }
+.introduction__advisors { font-size: .92em; }
 .introduction p + p { margin-top: .65rem; }
 .venue-index {
   grid-template-columns: minmax(0, 1fr) auto;
