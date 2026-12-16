@@ -14,16 +14,16 @@ layout: default
   <h2 id="venue-index-title">Publications</h2>
   <a class="library-link" href="{{ '/publications/' | relative_url }}">View all {{ site.data.publications | size }} <span aria-hidden="true">→</span></a>
   <ul>
-    {% assign venues = site.data.publications | group_by: "venue" %}
-    {% for venue in venues limit: 4 %}
-      {% assign paper = venue.items | first %}
+    {% assign shown_venues = "" | split: "," %}
+    {% for paper in site.data.publications %}
       {% assign year_suffix = ' ' | append: paper.year %}
-      {% assign acronym = venue.name | remove: year_suffix %}
-      <li>
-        <a href="{{ '/publications/' | relative_url }}?q={{ acronym | url_encode }}&amp;year={{ paper.year }}">
-          {{ acronym | escape }} {{ paper.year }}{% if paper.note == 'Workshop' or paper.note == 'Findings' %} <span>{{ paper.note }}</span>{% endif %}
-        </a>
-      </li>
+      {% assign acronym = paper.venue | remove: year_suffix | strip %}
+      {% assign venue_key = acronym | downcase %}
+      {% unless shown_venues contains venue_key %}
+        <li><a href="{{ '/publications/' | relative_url }}?q={{ acronym | url_encode }}">{{ acronym | escape }}</a></li>
+        {% assign shown_venues = shown_venues | push: venue_key %}
+        {% if shown_venues.size == 4 %}{% break %}{% endif %}
+      {% endunless %}
     {% endfor %}
   </ul>
 </section>
