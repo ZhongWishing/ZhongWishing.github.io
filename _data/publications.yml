@@ -25,6 +25,8 @@
   year: 2027
   authors: [Shunye Tang, Jian Zhong, Xiaofeng Shi, Zeyu Liu, Houlin Wei, Muyu Zou, Meiping Wang, Rongduo Han, Fanghao Lou, Qian Kou, Tianyu Lin, Wei Wang, Haining Zhang]
   equal_contribution: [Shunye Tang, Jian Zhong]
+  image: /assets/papers/causgui.webp
+  image_alt: "CausGUI Figure 2: the causal ledger supports dependency resolution, attribution auditing, and cross-task evolution"
 
 - title: "TutorForge: Learning to Assist, Not to Tell—A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma"
   venue: AAAI 2027
