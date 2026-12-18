@@ -19,6 +19,13 @@
     - name: arXiv
       url: https://arxiv.org/abs/2610.29467
 
+- title: "Self-Improvement Needs Attribution: Dependency-Aware Causal Memory for Long-Horizon Mobile GUI Agents"
+  venue: ICLR 2027
+  note: Submission
+  year: 2027
+  authors: [Shunye Tang, Jian Zhong, Xiaofeng Shi, Zeyu Liu, Houlin Wei, Muyu Zou, Meiping Wang, Rongduo Han, Fanghao Lou, Qian Kou, Tianyu Lin, Wei Wang, Haining Zhang]
+  equal_contribution: [Shunye Tang, Jian Zhong]
+
 - title: "TutorForge: Learning to Assist, Not to Tell—A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma"
   venue: AAAI 2027
   note: Poster

@@ -22,7 +22,6 @@ layout: default
       {% unless shown_venues contains venue_key %}
         <li><a href="{{ '/publications/' | relative_url }}?q={{ acronym | url_encode }}">{{ acronym | escape }}</a></li>
         {% assign shown_venues = shown_venues | push: venue_key %}
-        {% if shown_venues.size == 4 %}{% break %}{% endif %}
       {% endunless %}
     {% endfor %}
   </ul>
