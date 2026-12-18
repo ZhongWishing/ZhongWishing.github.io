@@ -1,5 +1,6 @@
-# Publications display by venue tier, author position, then newest year.
-# The venue acronym is matched in publication_venues.yml. Set venue_tier to 1, 2, or 3 to override it.
+# See README.md, "Publication ordering", before adding a conference or journal paper.
+# Newest year first. Within a year, rank by venue, author credit, byline position, then file order.
+# venue_tier (1–5) overrides display priority only. Reserve pin_in_year for a chosen lead paper.
 # venue + note form the card label (e.g. "NeurIPS 2026 · Poster").
 # Set ccf_grade to A, B, or C for entries covered by the CCF directory.
 # https://www.ccf.org.cn/Academic_Evaluation/By_category/
@@ -30,6 +31,7 @@
 
 - title: "TutorForge: Learning to Assist, Not to Tell—A Self-Calibrating Multi-Turn Tutor for the Assistance Dilemma"
   venue: AAAI 2027
+  pin_in_year: true
   note: Poster
   ccf_grade: A
   year: 2027

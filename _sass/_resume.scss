@@ -12,7 +12,7 @@ body {
   font: 1.0625rem/1.55 $body-font;
   -webkit-font-smoothing: antialiased;
 }
-p, h1, h2, h3, ol, ul, figure { margin: 0; }
+p, h1, h2, h3, h4, ol, ul, figure { margin: 0; }
 ol, ul { list-style: none; padding: 0; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: .2em; }
@@ -154,12 +154,12 @@ main > section:not(.library) {
   display: grid;
   row-gap: 1.05rem;
 }
-main > section:not(.library) > h2 {
+main > section:not(.library) > h2, .paper-year__heading {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
-main > section:not(.library) > h2::after {
+main > section:not(.library) > h2::after, .paper-year__heading::after {
   content: "";
   height: 1px;
   flex: 1;
@@ -335,13 +335,23 @@ h3 {
   font: inherit;
   cursor: pointer;
 }
+.paper-list {
+  display: grid;
+  row-gap: .85rem;
+  margin-top: 1.5rem;
+}
+.paper-year__heading {
+  color: var(--muted);
+  font-variant-numeric: lining-nums tabular-nums;
+  break-after: avoid;
+}
 .paper-card {
   display: flex;
   align-items: center;
   gap: 1.45rem;
   padding: 1.55rem 0;
-  border-bottom: 1px solid var(--line);
 }
+.paper-card:not([hidden]) ~ .paper-card { border-top: 1px solid var(--line); }
 .paper-card__thumb {
   display: flex;
   align-items: center;
@@ -378,6 +388,7 @@ h3 {
 }
 .paper-card__title {
   font-size: 1.235rem;
+  font-weight: 400;
   line-height: 1.35;
   letter-spacing: -.012em;
   text-wrap: pretty;

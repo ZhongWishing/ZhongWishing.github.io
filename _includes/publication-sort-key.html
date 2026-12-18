@@ -1,0 +1,40 @@
+{%- comment -%}
+  Order within one year. The second field also drives the first/co-first filter.
+  Only the explicit ccf_grade in publications.yml controls badges and the CCF filter.
+{%- endcomment -%}
+{%- assign venues = site.data.publication_venues -%}
+{%- assign year_suffix = " " | append: include.paper.year -%}
+{%- assign venue = include.paper.venue | remove: year_suffix | slugify -%}
+{%- assign track = include.paper.note | downcase -%}
+{%- assign tier = venues.grade_tiers[include.paper.ccf_grade] | default: venues.other_tier -%}
+{%- if venues.top contains venue -%}
+  {%- assign tier = 1 -%}
+{%- elsif include.paper.ccf_grade == nil and venues.ccf_a contains venue -%}
+  {%- assign tier = venues.grade_tiers.A -%}
+{%- endif -%}
+{%- for other_track in venues.other_tracks -%}
+  {%- if track contains other_track -%}
+    {%- assign tier = venues.other_tier -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign priority = include.paper.venue_tier | default: tier -%}
+{%- if include.paper.pin_in_year -%}
+  {%- assign priority = 0 -%}
+{%- endif -%}
+
+{%- assign position = 99999 -%}
+{%- for name in include.paper.authors -%}
+  {%- if name == site.author -%}
+    {%- assign position = forloop.index -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rank = position -%}
+{%- assign first_author = include.paper.authors | first -%}
+{%- if include.paper.equal_contribution contains site.author and include.paper.equal_contribution contains first_author -%}
+  {%- assign rank = 1 -%}
+{%- endif -%}
+
+{%- comment -%}Pad numeric fields for Liquid's lexicographic sort.{%- endcomment -%}
+{{- priority -}}-{{- rank | prepend: "00000" | slice: -5, 5 -}}-{{- position | prepend: "00000" | slice: -5, 5 -}}-{{- include.index | prepend: "00000" | slice: -5, 5 -}}

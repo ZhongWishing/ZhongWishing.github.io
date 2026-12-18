@@ -63,6 +63,7 @@
   figureToggle.addEventListener('click', () => showFigures(library.classList.contains('without-figures')));
 
   const normalize = value => value.toLowerCase().replace(/\s+/g, ' ').trim();
+  const yearGroups = library.querySelectorAll('.paper-year');
   const papers = [...library.querySelectorAll('.paper-card')].map(card => ({
     card,
     text: normalize(card.textContent)
@@ -77,6 +78,9 @@
         terms.every(term => text.includes(term));
       card.hidden = !visible;
       if (visible) matches++;
+    }
+    for (const group of yearGroups) {
+      group.hidden = !group.querySelector('.paper-card:not([hidden])');
     }
     count.textContent = matches === papers.length
       ? matches + (matches === 1 ? ' paper' : ' papers')

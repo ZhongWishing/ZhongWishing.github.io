@@ -1,6 +1,9 @@
-# Site display priority and CCF 2026 recommendations for regular conference papers.
+# Annual display priorities for conferences and journals. See README.md for exceptions.
+# The CCF A acronym list is a fallback for regular conference papers without an explicit grade.
 # https://www.ccf.org.cn/Academic_Evaluation/By_category/
 top: [neurips, nips, icml, iclr]
+grade_tiers: {A: 2, B: 3, C: 4}
+other_tier: 5
 ccf_a: [
   aaai, acl, cvpr, iccv,
   ppopp, fast, dac, hpca, micro, sc, asplos, isca, acm-sigops-atc, usenix-atc, eurosys, hpdc,
