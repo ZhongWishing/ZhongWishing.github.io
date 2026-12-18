@@ -30,7 +30,7 @@ Within each year, apply these rules in order.
 
 Set `ccf_grade` to A, B or C only after verifying that the grade applies to the paper. This field controls the badge, and only `ccf_grade: A` qualifies for the CCF A filter. The [venue list](_data/publication_venues.yml) supplies a sorting fallback for regular conference papers. A workshop or Findings paper does not inherit the main conference's priority. The [sorting template](_includes/publication-sort-key.html) applies the rules each time the site builds.
 
-After adding a paper, check its year and its neighbors in the full list, then check the year, first/co-first and CCF A filters together.
+After adding a paper, check its year and its neighbors in the full list. The filter buttons count all papers in each category, including papers that qualify for both. Search for a year and select both filters to check the matching count beside the heading. Select **All** to clear the search and filters.
 
 ## Development
 

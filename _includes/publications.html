@@ -4,33 +4,23 @@
     <span id="paper-count" role="status" aria-live="polite"></span>
     <button class="figure-toggle" type="button" aria-controls="paper-list" hidden></button>
   </div>
-  {% assign year_groups = site.data.publications | group_by: "year" | sort: "name" | reverse %}
   <form class="paper-filters" role="search" aria-label="Filter publications" hidden>
     <label class="search-field">
       <span class="visually-hidden">Search by title, author or venue</span>
       <input type="search" placeholder="Search by title, author or venue" autocomplete="off" name="query">
     </label>
-    <label class="year-field">
-      <span class="visually-hidden">Publication year</span>
-      <select name="year">
-        <option value="">All years</option>
-        {% for group in year_groups %}<option value="{{ group.name }}">{{ group.name }}</option>{% endfor %}
-      </select>
-    </label>
-    <div class="paper-filter-options">
-      <label>
-        <input type="checkbox" name="first"> First or co-first author
-      </label>
-      <label>
-        <input type="checkbox" name="ccf" value="A"> CCF A only
-      </label>
+    <div class="paper-filter-options" role="group" aria-label="Publication filters">
+      <button type="button" name="all" aria-controls="paper-list">All (<span></span>)</button>
+      <button type="button" name="first" aria-controls="paper-list">First / Co-First (<span></span>)</button>
+      <button type="button" name="ccf" value="A" aria-controls="paper-list">CCF A (<span></span>)</button>
     </div>
   </form>
   <p class="filter-feedback" hidden>
-    <span class="no-results" hidden>No matching publications.</span>
+    No matching publications.
     <button type="button">Clear filters</button>
   </p>
   <div id="paper-list" class="paper-list">
+    {% assign year_groups = site.data.publications | group_by: "year" | sort: "name" | reverse %}
     {% for group in year_groups %}
       <div class="paper-year">
         <h3 class="paper-year__heading" id="year-{{ group.name }}">{{ group.name }}</h3>

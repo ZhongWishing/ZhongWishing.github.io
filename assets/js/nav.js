@@ -40,18 +40,19 @@
   }
 
   const form = library.querySelector('.paper-filters');
-  const { query, year, first, ccf } = form.elements;
+  const { query, all, first, ccf } = form.elements;
   const count = library.querySelector('#paper-count');
   const feedback = library.querySelector('.filter-feedback');
-  const empty = library.querySelector('.no-results');
   const figureToggle = library.querySelector('.figure-toggle');
   const params = new URLSearchParams(location.search);
   query.value = params.get('q') || '';
-  if ([...year.options].some(option => option.value === params.get('year'))) {
-    year.value = params.get('year');
+  // Keep the year in older links visible and editable in the search box.
+  const oldYear = params.get('year');
+  if (oldYear && document.getElementById('year-' + oldYear) && !query.value.includes(oldYear)) {
+    query.value = (query.value + ' ' + oldYear).trim();
   }
-  first.checked = params.get('first') === '1';
-  ccf.checked = params.get('ccf') === ccf.value;
+  let firstOnly = params.get('first') === '1';
+  let ccfOnly = params.get('ccf') === ccf.value;
 
   function showFigures(visible) {
     library.classList.toggle('without-figures', !visible);
@@ -66,15 +67,25 @@
   const yearGroups = library.querySelectorAll('.paper-year');
   const papers = [...library.querySelectorAll('.paper-card')].map(card => ({
     card,
+    isFirst: card.dataset.rank === '1',
+    isCcfA: card.dataset.ccfGrade === ccf.value,
     text: normalize(card.textContent)
   }));
+
+  // The buttons show archive totals. The heading reports the current matches.
+  all.querySelector('span').textContent = papers.length;
+  first.querySelector('span').textContent = papers.filter(paper => paper.isFirst).length;
+  ccf.querySelector('span').textContent = papers.filter(paper => paper.isCcfA).length;
+
   function filter() {
-    const terms = normalize(query.value).split(' ');
+    const search = normalize(query.value);
+    const terms = search.split(' ');
+    all.setAttribute('aria-pressed', !search && !firstOnly && !ccfOnly);
+    first.setAttribute('aria-pressed', firstOnly);
+    ccf.setAttribute('aria-pressed', ccfOnly);
     let matches = 0;
-    for (const { card, text } of papers) {
-      const visible = (!year.value || year.value === card.dataset.year) &&
-        (!first.checked || card.dataset.rank === '1') &&
-        (!ccf.checked || card.dataset.ccfGrade === ccf.value) &&
+    for (const { card, text, isFirst, isCcfA } of papers) {
+      const visible = (!firstOnly || isFirst) && (!ccfOnly || isCcfA) &&
         terms.every(term => text.includes(term));
       card.hidden = !visible;
       if (visible) matches++;
@@ -85,17 +96,16 @@
     count.textContent = matches === papers.length
       ? matches + (matches === 1 ? ' paper' : ' papers')
       : matches + ' of ' + papers.length;
-    empty.hidden = matches > 0;
-    feedback.hidden = !query.value.trim() && !year.value && !first.checked && !ccf.checked;
+    feedback.hidden = matches > 0;
   }
 
   function updateFilters() {
     const url = new URL(location.href);
+    url.searchParams.delete('year');
     const filters = [
       ['q', query.value.trim()],
-      ['year', year.value],
-      ['first', first.checked ? '1' : ''],
-      ['ccf', ccf.checked ? ccf.value : '']
+      ['first', firstOnly ? '1' : ''],
+      ['ccf', ccfOnly ? ccf.value : '']
     ];
     for (const [name, value] of filters) {
       if (value) url.searchParams.set(name, value);
@@ -105,14 +115,29 @@
     filter();
   }
 
-  form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('input', updateFilters);
-  feedback.querySelector('button').addEventListener('click', () => {
+  function clearFilters() {
     form.reset();
+    firstOnly = false;
+    ccfOnly = false;
     updateFilters();
+  }
+
+  form.addEventListener('submit', event => event.preventDefault());
+  query.addEventListener('input', updateFilters);
+  first.addEventListener('click', () => {
+    firstOnly = !firstOnly;
+    updateFilters();
+  });
+  ccf.addEventListener('click', () => {
+    ccfOnly = !ccfOnly;
+    updateFilters();
+  });
+  all.addEventListener('click', clearFilters);
+  feedback.querySelector('button').addEventListener('click', () => {
+    clearFilters();
     query.focus();
   });
   window.addEventListener('pageshow', filter);
-  form.hidden = false;
   filter();
+  form.hidden = false;
 })();
